@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sommet · Kian’s mountains</title>
+  <meta name="description" content="Kian Kyars’ mountain journal. Explore the peaks on a relief map or browse the photos, one for each mountain.">
+  <meta name="theme-color" content="#fbfaf4">
+  <meta property="og:title" content="Sommet · Kian’s mountains">
+  <meta property="og:description" content="A map of my mountain visits, one photo at a time.">
+  <meta property="og:image" content="https://kiankyars.github.io/sommet/assets/photos/monte-circeo.webp">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/fraunces.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/dm-sans.woff2">
+  <link rel="stylesheet" href="./assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./assets/leaflet/leaflet.js" defer></script>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17M16 5v17"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v10q0 2 2 2h14q2 0 2-2V10h-2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="sort" viewBox="0 0 24 24"><path d="M8 4v16m-5-5 5 5 5-5M16 20V4m-5 5 5-5 5 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="mountain" viewBox="0 0 24 24"><path d="m2 20 9-16 5 9 3-4 5 11zM7.2 11l3 1.5 2-2 3 1.7"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0"/></symbol>
+    <symbol id="north-east" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="./"><img src="./assets/mark.svg" alt="">Sommet</a>
+    <nav aria-label="View">
+      <button id="show-map" aria-pressed="true"><svg><use href="#map-icon"/></svg>Map</button>
+      <button id="show-gallery" aria-pressed="false"><svg><use href="#grid"/></svg>Gallery</button>
+    </nav>
+    <div class="actions">
+      <button id="units" aria-label="Switch to feet">m <span>/</span> <b>ft</b></button>
+      <button id="share-button" class="outline" aria-label="Share journal"><svg><use href="#share"/></svg><span>Share</span></button>
+    </div>
+  </header>
+  <main>
+    <aside aria-label="Mountain journal">
+      <div class="cover">
+        <h1>Kian’s mountains</h1>
+        <div class="landscape" aria-hidden="true"></div>
+      </div>
+      <div id="stats"></div>
+      <div class="tools">
+        <label class="search"><svg><use href="#search"/></svg><input aria-label="Search mountains" id="query" placeholder="Search peaks" type="search" autocomplete="off"></label>
+        <label class="sort"><svg><use href="#sort"/></svg><span>Featured</span><svg><use href="#chevron"/></svg>
+          <select aria-label="Sort peaks" id="sort-by">
+            <option value="featured">Featured</option>
+            <option value="latest">Latest</option>
+            <option value="highest">Highest</option>
+            <option value="name">A to Z</option>
+            <option value="country">Country</option>
+          </select>
+        </label>
+      </div>
+      <div id="list" tabindex="-1" aria-label="Mountains"></div>
+    </aside>
+    <section class="atlas" aria-label="Mountain map">
+      <div id="map" aria-label="Interactive relief map"></div>
+      <div class="map-actions">
+        <button id="fit" class="paper"><svg><use href="#globe"/></svg>All peaks</button>
+        <div class="zoom paper">
+          <button aria-label="Zoom in" id="zoom-in"><svg><use href="#plus"/></svg></button>
+          <button aria-label="Zoom out" id="zoom-out"><svg><use href="#minus"/></svg></button>
+        </div>
+      </div>
+      <img class="compass" src="./assets/compass.svg" alt="North is up">
+      <button id="credits">Map credits</button>
+    </section>
+    <section id="gallery" aria-label="Mountain photos" hidden></section>
+  </main>
+  <dialog id="viewer" aria-labelledby="detail-name">
+    <form method="dialog"><button class="x" aria-label="Close photo"><svg><use href="#close"/></svg></button></form>
+    <figure><img id="full-photo" alt=""></figure>
+    <div class="description">
+      <div class="paging">
+        <button id="prev" aria-label="Previous photo"><svg><use href="#arrow"/></svg></button>
+        <span id="counter"></span>
+        <button id="next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="details"></div>
+      <div class="detail-actions">
+        <button id="locate"><svg><use href="#map-icon"/></svg>View on map</button>
+        <button class="outline" id="share-peak" aria-label="Share peak"><svg><use href="#share"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="about" aria-labelledby="credits-title">
+    <form method="dialog"><button class="x" aria-label="Close credits"><svg><use href="#close"/></svg></button></form>
+    <h2 id="credits-title">Map credits</h2>
+    <p>Relief from <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> rendered with <a href="https://leafletjs.com/">Leaflet</a>.</p>
+    <p>Canadian terrain contains information licensed under the Open Government Licence – Canada. European relief uses Copernicus data and information funded by the European Union (EU-DEM). Global and US terrain data courtesy of USGS and NOAA. <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Full terrain credits</a>.</p>
+    <p>Flags mark my stops. Elevations are the heights of the mountains. Visit dates can differ from the dates of the photos.</p>
+    <p>Kian Kyars’ photo collection. Inspired by <a href="https://ethanlabbe.github.io/mountain-tracker/">Ethan’s Summit Ledger</a>.</p>
+  </dialog>
+  <div role="status" id="toast"></div>
+  <noscript>Enable JavaScript to explore Kian’s mountains.</noscript>
+</body>
+</html>

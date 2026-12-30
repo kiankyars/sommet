@@ -1,0 +1,67 @@
+// Elevations describe the mountain. The pin and stop describe the visit.
+export const peaks = [
+  {
+    id: 'folding-mountain', name: 'Folding Mountain', place: 'Jasper', country: 'Canada',
+    date: '2025-05-23', elevation: 2117, point: [53.2117, -117.705],
+    stop: 'Summit', area: 'East Jasper Ranges, Alberta',
+    alt: 'Kian in a tan cap and green fleece on the snowy ridge of Folding Mountain.',
+    source: 'https://www.travelalberta.com/places-to-go/mountains',
+  },
+  {
+    id: 'sulphur-mountain', name: 'Sulphur Mountain', place: 'Banff', country: 'Canada',
+    date: '2021-10-24', elevation: 2451, point: [51.1447, -115.5753],
+    stop: 'Banff Gondola observation deck', area: 'Banff National Park, Alberta',
+    alt: 'Kian beside the mirrored bear on Sulphur Mountain, with snow on the Rockies behind him.',
+    source: 'https://www.pc.gc.ca/-/media/pn-np/ab/banff/wet4/visit/depliants-brochures/pdf/2024_roadridesinthebanffarea_en.pdf#page=2',
+  },
+  {
+    id: 'monte-circeo', name: 'Monte Circeo', place: 'Sabaudia', country: 'Italy',
+    date: '2026-11-24', elevation: 541, point: [41.2379, 13.0459],
+    stop: 'Picco di Circe', area: 'Circeo National Park, Lazio',
+    alt: 'Kian pointing at the Italian flag above the sea on the summit of Monte Circeo.',
+    note: 'From Sabaudia, the ridge traces the profile of Circe, the sorceress who turned Odysseus’s crew into pigs.',
+    source: 'https://parcocirceo.it/pagina.php?id=30',
+  },
+  {
+    id: 'marmot-peak', name: 'Marmot Peak', place: 'Jasper', country: 'Canada',
+    date: '2025-04-13', elevation: 2612, point: [52.7928, -118.1209],
+    stop: 'Marmot Basin ski slopes', area: 'Jasper National Park, Alberta',
+    alt: 'Kian wearing a ski helmet high above the valley at Marmot Basin.',
+    source: 'https://www.skimarmot.com/documents/101/MunchieMap_2425.pdf',
+  },
+  {
+    id: 'grouse-mountain', name: 'Grouse Mountain', place: 'North Vancouver', country: 'Canada',
+    date: '2023-10-15', elevation: 1231, point: [49.3791, -123.084],
+    stop: 'Top of the Grouse Grind', area: 'North Shore Mountains, British Columbia',
+    alt: 'Kian smiling above Vancouver at the top of the Grouse Grind.',
+    source: 'https://www.grousemountain.com/grousegrind/',
+  },
+  {
+    id: 'twin-peaks', name: 'Twin Peaks', place: 'San Francisco', country: 'USA',
+    date: '2026-12-14', elevation: 281, point: [37.7533, -122.4474],
+    stop: 'North peak', area: 'San Francisco, California',
+    alt: 'Kian pointing across San Francisco toward the sunrise from Twin Peaks.',
+    source: 'https://www.sfrecpark.org/Facilities/Facility/Details/Twin-Peaks-384',
+  },
+  {
+    id: 'grosser-winterberg', name: 'Großer Winterberg', place: 'Schmilka', country: 'Germany',
+    date: '2023-06-18', elevation: 556, point: [50.8915, 14.2505],
+    stop: 'Kipphorn lookout', area: 'Saxon Switzerland National Park, Saxony',
+    alt: 'Kian giving a thumbs up above the Elbe Valley at the Kipphorn lookout.',
+    source: 'https://www.saechsische-schweiz.de/ausflugsziele/kipphorn-aussicht',
+  },
+  {
+    id: 'mount-sutro', name: 'Mount Sutro', place: 'San Francisco', country: 'USA',
+    date: '2026-03-22', elevation: 278, point: [37.7602, -122.4572],
+    stop: 'North Ridge Trail', area: 'San Francisco, California',
+    alt: 'Kian in a green cap at a clearing on Mount Sutro overlooking San Francisco.',
+    source: 'https://www.ucsf.edu/about/locations',
+  },
+  {
+    id: 'mount-royal', name: 'Mount Royal', place: 'Montréal', country: 'Canada',
+    date: '2024-08-04', elevation: 233, point: [45.5033, -73.5868],
+    stop: 'Kondiaronk lookout', area: 'Montréal, Québec',
+    alt: 'Kian with the Montréal skyline behind him on Mount Royal.',
+    source: 'https://montroyal.montreal.ca/paysage-parc-mont-royal',
+  },
+]
